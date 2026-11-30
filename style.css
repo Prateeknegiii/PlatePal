@@ -1,0 +1,158 @@
+/* ============================================================
+   PlatePal - style.css
+   1) Setup  2) Navbar  3) Hero  4) Menu  5) Form  6) Footer  7) Phone screens
+   ============================================================ */
+
+/* ---------- 1) SETUP ---------- */
+/* Our colours live here. Change a value once and it changes everywhere. */
+:root {
+  --forest: #14342b;   /* navbar, footer, text */
+  --mint: #e8f3ec;     /* light background */
+  --tomato: #e8472b;   /* buttons and prices */
+  --butter: #ffd166;   /* logo and highlights */
+}
+
+/* Removes the browser's default spacing so we control everything */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Stops the sticky navbar from covering section titles when you click a link */
+html { scroll-padding-top: 70px; }
+
+body { font-family: 'Fredoka', Arial, sans-serif; color: var(--forest); line-height: 1.6; }
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Clear outline when someone uses the Tab key */
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 2px; }
+
+section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+h2 { font-size: 2rem; font-weight: 600; margin-bottom: 24px; }
+
+/* One button style used all over the site */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--tomato);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover { background: var(--forest); }
+
+/* ---------- 2) NAVBAR (Flexbox) ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;   /* logo on the left, links on the right */
+  align-items: center;
+  padding: 14px 30px;
+  background: var(--forest);
+  color: #fff;
+  position: sticky;                 /* stays at the top while scrolling */
+  top: 0;
+  z-index: 10;
+}
+.logo { font-size: 1.5rem; font-weight: 600; color: var(--butter); }
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-links a:hover { color: var(--butter); }
+.cart { background: var(--butter); color: var(--forest); padding: 2px 14px; border-radius: 999px; font-weight: 500; }
+
+/* ---------- 3) HERO ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 70px 8%;
+  background: var(--mint);
+}
+.hero-text { max-width: 480px; }
+.hero h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 12px; }
+.hero p { margin-bottom: 24px; font-size: 1.1rem; }
+.hero-plate {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  font-size: 7rem;
+  background: #fff;
+  border: 14px solid var(--butter);
+  border-radius: 50%;               /* 50% makes a circle: our "plate" */
+}
+
+/* ---------- 4) MENU ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.filter-btn {
+  padding: 6px 20px;
+  background: #fff;
+  color: var(--forest);
+  border: 2px solid var(--forest);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+.filter-btn:hover { background: var(--mint); }
+.filter-btn.active { background: var(--forest); color: #fff; }   /* the selected button */
+
+/* Grid: fits as many 220px+ columns as possible. 4 on a laptop, 1 on a phone. */
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.dish-card { background: #fff; border: 2px solid var(--forest); border-radius: 14px; overflow: hidden; }
+.dish-img { display: flex; justify-content: center; padding: 22px 0; }
+.plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110px;
+  height: 110px;
+  font-size: 3.4rem;
+  background: #fff;
+  border-radius: 50%;
+}
+.dish-photo { display: block; width: 100%; height: 170px; object-fit: cover; }   /* for real photos */
+.dish-info { padding: 16px; }
+.dish-info h3 { font-size: 1.15rem; font-weight: 500; }
+.price { margin: 2px 0 14px; font-size: 1.2rem; font-weight: 600; color: var(--tomato); }
+.dish-info .btn { width: 100%; }
+
+/* Each category gets its own colour so you can tell them apart quickly */
+.dish-card[data-category="pizza"] .dish-img    { background: #ffd9d2; }
+.dish-card[data-category="burgers"] .dish-img  { background: #ffe8b8; }
+.dish-card[data-category="desserts"] .dish-img { background: #f9d5e5; }
+.dish-card[data-category="drinks"] .dish-img   { background: #d3ebfa; }
+
+/* ---------- 5) CONTACT FORM ---------- */
+.contact form { max-width: 520px; padding: 24px; border: 2px solid var(--forest); border-radius: 14px; }
+.contact label { display: block; margin: 14px 0 4px; font-weight: 500; }
+.contact label:first-child { margin-top: 0; }
+.contact input, .contact textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #b9c9c0;
+  border-radius: 8px;
+  font: inherit;
+}
+.contact .btn { width: 100%; margin-top: 18px; }
+#form-message { margin-top: 12px; font-weight: 500; }
+.error { color: #b3261e; }      /* JavaScript adds this class when something is empty */
+.success { color: #1b7a3d; }    /* ...and this one when everything is filled */
+
+/* ---------- 6) FOOTER ---------- */
+footer { padding: 20px; background: var(--forest); color: #fff; text-align: center; font-size: 0.9rem; }
+
+/* ---------- 7) PHONE SCREENS (this is the "responsive" part) ---------- */
+@media (max-width: 600px) {
+  .navbar { flex-direction: column; gap: 8px; padding: 12px; }   /* logo above links */
+  .nav-links { gap: 14px; font-size: 0.95rem; }
+  .hero { flex-direction: column-reverse; text-align: center; padding: 40px 20px; }
+  .hero h1 { font-size: 2.2rem; }
+  .hero-plate { width: 160px; height: 160px; font-size: 5rem; border-width: 10px; }
+}

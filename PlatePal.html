@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the website fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlatePal | Order food easily</title>
+  <!-- Font (needs internet). If it fails, the browser uses Arial instead -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <a href="#home" class="logo">🍽️ PlatePal</a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <!-- JavaScript changes the number inside the span -->
+      <li class="cart">Cart (<span id="cart-count">0</span>)</li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="home">
+    <div class="hero-text">
+      <h1>Hungry? Pick a plate.</h1>
+      <p>Browse the menu, filter by what you're craving and add your favourites to the cart.</p>
+      <a href="#menu" class="btn">Browse menu</a>
+    </div>
+    <div class="hero-plate">🍕</div>
+  </header>
+
+  <!-- ========== MENU ========== -->
+  <section class="menu" id="menu">
+    <h2>Our menu</h2>
+
+    <!-- Filter buttons. data-filter must match the data-category of the cards below -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pizza">Pizza</button>
+      <button class="filter-btn" data-filter="burgers">Burgers</button>
+      <button class="filter-btn" data-filter="desserts">Desserts</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+    </div>
+
+    <!-- Dish cards. To add a dish, copy one card and change the text, price and category.
+         To use a real photo, replace the whole <div class="dish-img"> block with:
+         <img class="dish-photo" src="images/your-photo.jpg" alt="Dish name"> -->
+    <div class="dish-grid">
+
+      <article class="dish-card" data-category="pizza">
+        <div class="dish-img"><span class="plate">🍕</span></div>
+        <div class="dish-info">
+          <h3>Margherita Pizza</h3>
+          <p class="price">₹199</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="pizza">
+        <div class="dish-img"><span class="plate">🍕</span></div>
+        <div class="dish-info">
+          <h3>Paneer Tikka Pizza</h3>
+          <p class="price">₹249</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="burgers">
+        <div class="dish-img"><span class="plate">🍔</span></div>
+        <div class="dish-info">
+          <h3>Veg Burger</h3>
+          <p class="price">₹99</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="burgers">
+        <div class="dish-img"><span class="plate">🍔</span></div>
+        <div class="dish-info">
+          <h3>Cheese Burger</h3>
+          <p class="price">₹129</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="desserts">
+        <div class="dish-img"><span class="plate">🍫</span></div>
+        <div class="dish-info">
+          <h3>Chocolate Brownie</h3>
+          <p class="price">₹79</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="desserts">
+        <div class="dish-img"><span class="plate">🍨</span></div>
+        <div class="dish-info">
+          <h3>Ice Cream Sundae</h3>
+          <p class="price">₹99</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="drinks">
+        <div class="dish-img"><span class="plate">🥤</span></div>
+        <div class="dish-info">
+          <h3>Cold Coffee</h3>
+          <p class="price">₹79</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="dish-card" data-category="drinks">
+        <div class="dish-img"><span class="plate">🍋</span></div>
+        <div class="dish-info">
+          <h3>Fresh Lemonade</h3>
+          <p class="price">₹49</p>
+          <button class="btn add-btn">Add to cart</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== CONTACT / ORDER FORM ========== -->
+  <section class="contact" id="contact">
+    <h2>Order or contact us</h2>
+    <!-- novalidate lets our own JavaScript do the checking -->
+    <form id="order-form" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your name">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" placeholder="Your order or question, e.g. 2 Veg Burgers and 1 Cold Coffee"></textarea>
+
+      <button type="submit" class="btn">Send message</button>
+      <!-- JavaScript writes the error or success message here -->
+      <p id="form-message"></p>
+    </form>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>© 2026 PlatePal · Web Development Capstone Project</p>
+  </footer>
+
+  <!-- Our JavaScript goes at the end so the page loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
